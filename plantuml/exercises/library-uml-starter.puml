@@ -42,4 +42,60 @@ abstract class Item {
 
 ' TODO: add the arrows between all of your types.
 
+interface Borrowable {
+  + getLoanPeriodDays() : int
+}
+
+class Book {
+  + getLoanPeriodDays() : int
+}
+
+class DVD {
+  + getLoanPeriodDays() : int
+}
+
+class ReferenceItem
+
+class Member {
+  - memberNumber : String
+  + login(memberNumber : String) : boolean
+  + borrow(item : Borrowable) : Loan
+  + placeHold(item : Borrowable) : Hold
+}
+
+class Librarian {
+  + addItem(catalogue : Catalogue, item : Item) : void
+  + waiveLateFee(member : Member) : void
+}
+
+class Catalogue {
+  + addItem(item : Item) : void
+}
+
+class Loan {
+  - dueDate : LocalDate
+  + isActive() : boolean
+}
+
+class Hold {
+  - placedOn : LocalDate
+}
+
+Item <|-- Book
+Item <|-- DVD
+Item <|-- ReferenceItem
+Borrowable <|.. Book
+Borrowable <|.. DVD
+Catalogue "1" -- "0..*" Item
+Librarian ..> Catalogue
+Librarian ..> Member
+Member "1" -- "0..*" Loan
+Loan "0..*" -- "1" Borrowable
+Member "1" -- "0..*" Hold
+Hold "0..*" -- "1" Borrowable
+
+note right of Book : Loan period is 21 days.
+note right of DVD : Loan period is 7 days.
+note right of Hold : Can be placed only while the item is on loan.
+
 @enduml
