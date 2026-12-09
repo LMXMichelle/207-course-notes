@@ -109,7 +109,11 @@ public class NumberTriangle {
     //       value of wherever you ended up. An empty path means "stay here".
     //       Hint: String#charAt(int) and String#length() are all you need for the
     //       iterative version; a recursive version can use String#substring(1).
-    return 0;
+    NumberTriangle current = this;
+    for (int i = 0; i < path.length(); i++) {
+      current = path.charAt(i) == 'l' ? current.left : current.right;
+    }
+    return current.root;
   }
 
   /**
@@ -173,18 +177,34 @@ public class NumberTriangle {
 
     // We need to return the top of the NumberTriangle, so here is a variable for it.
     NumberTriangle top = null;
+    NumberTriangle[] previousRow = null;
 
     String line = br.readLine();
     while (line != null) {
 
       // Remove this line when you are done; it is here so that the starter code
       // prints the contents of the file when you run it.
-      System.out.println(line);
+      // System.out.println(line);
 
       // TODO: process the line. Splitting it on spaces gives you the numbers in
       //       this row; make a NumberTriangle for each one, then wire this row up
       //       as the children of the previous row. Remember the aliasing: the
       //       right child of one node is the left child of the next node over.
+
+      String[] values = line.trim().split("\\s+");
+      NumberTriangle[] row = new NumberTriangle[values.length];
+      for (int i = 0; i < values.length; i++) {
+        row[i] = new NumberTriangle(Integer.parseInt(values[i]));
+      }
+      if (previousRow == null) {
+        top = row[0];
+      } else {
+        for (int i = 0; i < previousRow.length; i++) {
+          previousRow[i].setLeft(row[i]);
+          previousRow[i].setRight(row[i + 1]);
+        }
+      }
+      previousRow = row;
 
       // read the next line
       line = br.readLine();
